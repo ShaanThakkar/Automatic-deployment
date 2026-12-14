@@ -1,5 +1,3 @@
-# CI = Continuous Integration
-# Runs on every push to any branch, and on every pull request into main.
 name: CI
 
 on:
@@ -8,35 +6,29 @@ on:
   pull_request:
     branches: [main]
 
+defaults:
+  run:
+    working-directory: Project/sample-api
+
 jobs:
   test:
-    name: test            # <- this is the check name you'll require in branch protection
+    name: test
     runs-on: ubuntu-latest
-
     steps:
-      - name: Check out the code
-        uses: actions/checkout@v7
-
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-
-      - name: Install dependencies
-        run: pip install -r requirements-dev.txt
-
-      - name: Lint (ruff)
-        run: ruff check .
-
-      - name: Run tests (pytest)
-        run: pytest -v
+          cache-dependency-path: Project/sample-api/requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest -v
 
   docker-build:
     name: docker-build
     runs-on: ubuntu-latest
-    needs: test           # only runs if tests passed
+    needs: test
     steps:
-      - uses: actions/checkout@v7
-      - name: Build Docker image
-        run: docker build -t sample-api:${{ github.sha }} .
+      - uses: actions/checkout@v4
+      - run: docker build -t sample-api:${{ github.sha }} .
