@@ -82,4 +82,4 @@ def delete_todo(todo_id: int):
 
 @app.get("/version")
 def version():
-    return {"version": "1.0.0"}
+    return {"version": "1.0.1"}
