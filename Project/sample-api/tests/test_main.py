@@ -73,3 +73,8 @@ def test_delete_todo():
     response = client.delete("/todos/1")
     assert response.status_code == 204
     assert client.get("/todos/1").status_code == 404
+
+def test_version():
+    response = client.get("/version")
+    assert response.status_code == 200
+    assert response.json() == {"version": "1.0.0"}

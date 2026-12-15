@@ -79,3 +79,7 @@ def delete_todo(todo_id: int):
     if todo_id not in todos:
         raise HTTPException(status_code=404, detail="Todo not found")
     del todos[todo_id]
+
+@app.get("/version")
+def version():
+    return {"version": "1.0.0"}
